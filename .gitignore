@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+custom_publishers.json
+comments.json
+user_preferences.json
+*.mp3
+*.wav
+*.m4a
+*.mp4
+*.webm

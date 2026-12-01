@@ -1,0 +1,235 @@
+{
+  "sample_data": true,
+  "notice": "Fictional demonstration stories. They do not describe real events.",
+  "news": [
+    {
+      "id": 1,
+      "publisher": "Demo City Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Transport",
+      "date": "2026-12-01",
+      "title": "Riverview begins trial of electric buses on two city routes",
+      "url": "https://example.com/news/1",
+      "text": "Riverview Transit began a six-week trial of twelve electric buses on two busy routes. The city will compare travel times, energy use and passenger feedback before deciding whether to expand the service."
+    },
+    {
+      "id": 2,
+      "publisher": "Demo Business Journal",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Business",
+      "date": "2026-12-01",
+      "title": "Small manufacturers form a shared training centre",
+      "url": "https://example.com/news/2",
+      "text": "A group of small manufacturers in the fictional district of Nandipur opened a shared training centre for machine maintenance and quality control. The centre will offer evening classes designed for employees who cannot attend during work hours."
+    },
+    {
+      "id": 3,
+      "publisher": "Demo Science Wire",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Science",
+      "date": "2026-12-01",
+      "title": "University team tests low-cost water quality sensors",
+      "url": "https://example.com/news/3",
+      "text": "Researchers at North Valley University are testing portable sensors that measure several common water quality indicators. The team says the devices are intended to help local groups decide when laboratory testing is needed.",
+      "chart_data": [
+        {"label": "Week 1", "value": 12}, {"label": "Week 2", "value": 18}, {"label": "Week 3", "value": 16}, {"label": "Week 4", "value": 24}
+      ]
+    },
+    {
+      "id": 4,
+      "publisher": "Demo Education Post",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Education",
+      "date": "2026-12-01",
+      "title": "Three colleges open a joint evening library",
+      "url": "https://example.com/news/4",
+      "text": "Three colleges in fictional Lake District have opened a shared library that stays open until midnight during exam season. Students can use reading rooms, reference books and a small group study area with a single campus pass."
+    },
+    {
+      "id": 5,
+      "publisher": "Demo Agriculture Report",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Agriculture",
+      "date": "2026-12-01",
+      "title": "Farm cooperative starts soil testing visits before planting",
+      "url": "https://example.com/news/5",
+      "text": "The Greenfield growers cooperative will visit member farms this month to collect soil samples ahead of the winter planting season. The cooperative plans to share the results with farmers and discuss crop planning at village meetings."
+    },
+    {
+      "id": 6,
+      "publisher": "Demo Health Bulletin",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Health",
+      "date": "2026-12-01",
+      "title": "Community clinic extends weekend opening hours",
+      "url": "https://example.com/news/6",
+      "text": "A community clinic in fictional Meadowtown has added Saturday afternoon appointments after residents asked for more options outside working hours. The clinic will review attendance and staffing needs at the end of a three-month trial."
+    },
+    {
+      "id": 7,
+      "publisher": "Demo Climate Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Environment",
+      "date": "2026-12-01",
+      "title": "Wetland volunteers begin monthly bird and water survey",
+      "url": "https://example.com/news/7",
+      "text": "Volunteer groups have started a monthly survey at the fictional Bluewater Wetland. They will record bird sightings, water levels and visible litter, then share the observations with a local conservation committee.",
+      "image_path": "web/wetland-survey.svg",
+      "live_updates": [
+        {"time": "09:00", "text": "Survey team records water levels at the north bank."},
+        {"time": "11:30", "text": "Volunteers complete the first bird count of the day."},
+        {"time": "14:15", "text": "The group publishes its initial litter survey notes."}
+      ]
+    },
+    {
+      "id": 8,
+      "publisher": "Demo Technology Review",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Technology",
+      "date": "2026-12-01",
+      "title": "Public library launches free digital skills sessions",
+      "url": "https://example.com/news/8",
+      "text": "The Central Library in fictional Aravalli City is offering weekly sessions on online safety, email and basic spreadsheets. The programme is open to adults and teenagers, and participants can borrow laptops during class."
+    },
+    {
+      "id": 9,
+      "publisher": "Demo Markets Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Business",
+      "date": "2026-12-01",
+      "title": "Local food market adds a weekly stall for small producers",
+      "url": "https://example.com/news/9",
+      "text": "A weekly market in fictional Sundarpur has reserved ten stalls for small food producers. Organisers say the rotating spaces will let new vendors test products and meet customers without committing to a full-time shop."
+    },
+    {
+      "id": 10,
+      "publisher": "Demo Sports News",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Sports",
+      "date": "2026-12-01",
+      "title": "District opens registrations for youth athletics league",
+      "url": "https://example.com/news/10",
+      "text": "Registrations have opened for a fictional district athletics league for students aged thirteen to seventeen. Organisers expect events in running, jumping and throwing, with weekend practice sessions at three school grounds."
+    },
+    {
+      "id": 11,
+      "publisher": "Demo Culture Page",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Culture",
+      "date": "2026-11-30",
+      "title": "Craft museum displays restored textiles from regional archives",
+      "url": "https://example.com/news/11",
+      "text": "The fictional Riverbend Craft Museum has opened an exhibit of restored textiles from regional archives. The display includes notes from conservators describing how the materials were cleaned and preserved."
+    },
+    {
+      "id": 12,
+      "publisher": "Demo Energy Monitor",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Energy",
+      "date": "2026-11-30",
+      "title": "Housing society completes rooftop solar feasibility study",
+      "url": "https://example.com/news/12",
+      "text": "Residents of fictional Sunrise Housing Society have completed a feasibility study for rooftop solar panels on four apartment blocks. The committee will discuss installation costs, maintenance and financing at its next open meeting."
+    },
+    {
+      "id": 13,
+      "publisher": "Demo Local Government Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Local Government",
+      "date": "2026-11-30",
+      "title": "Town council publishes a schedule for neighbourhood repairs",
+      "url": "https://example.com/news/13",
+      "text": "The fictional town council of Ashford has published a month-by-month schedule for road and footpath repairs. Residents can submit location corrections through the council office before work crews are assigned."
+    },
+    {
+      "id": 14,
+      "publisher": "Demo Innovation Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Innovation",
+      "date": "2026-11-29",
+      "title": "Student team designs a low-cost device to monitor classroom air",
+      "url": "https://example.com/news/14",
+      "text": "A student engineering team at fictional Westbridge Institute built a device that records classroom temperature and carbon dioxide levels. The prototype will be tested in three rooms before the team publishes its design notes."
+    },
+    {
+      "id": 15,
+      "publisher": "Demo Travel Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Travel",
+      "date": "2026-11-29",
+      "title": "Hill region adds signs along a newly mapped walking trail",
+      "url": "https://example.com/news/15",
+      "text": "Local guides in fictional Pine Ridge have installed distance and safety signs along a newly mapped walking trail. The route connects three villages and includes rest points maintained by community groups."
+    },
+    {
+      "id": 16,
+      "publisher": "Demo Science Wire",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Research",
+      "date": "2026-11-29",
+      "title": "Research group releases an open guide to urban tree surveys",
+      "url": "https://example.com/news/16",
+      "text": "A research group at fictional Eastlake University has released a free guide for recording urban trees. It includes a simple measurement sheet and instructions for submitting observations to the university's public study."
+    },
+    {
+      "id": 17,
+      "publisher": "Demo Jobs Bulletin",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Employment",
+      "date": "2026-11-27",
+      "title": "Regional skills centre opens applications for repair workshops",
+      "url": "https://example.com/news/17",
+      "text": "The fictional Northgate Skills Centre is accepting applications for short workshops in bicycle, appliance and mobile phone repair. Organisers say the practical sessions are aimed at people starting a small service business."
+    },
+    {
+      "id": 18,
+      "publisher": "Demo Community Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Community",
+      "date": "2026-11-27",
+      "title": "Neighbourhood groups coordinate a citywide book exchange",
+      "url": "https://example.com/news/18",
+      "text": "Community groups in fictional Bellford will host a citywide book exchange across twelve public spaces. Visitors can bring a book, take another and leave recommendations for future readers."
+    },
+    {
+      "id": 19,
+      "publisher": "Demo Water Watch",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Infrastructure",
+      "date": "2026-11-27",
+      "title": "Water utility invites residents to report leaks through a new form",
+      "url": "https://example.com/news/19",
+      "text": "The fictional Lakeside Water Utility has introduced an online form for reporting street leaks and damaged public taps. Residents can attach a location and photograph, and the utility will publish weekly repair updates."
+    },
+    {
+      "id": 20,
+      "publisher": "Demo Arts Weekly",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Arts",
+      "date": "2026-11-27",
+      "title": "Community theatre schedules free outdoor performances",
+      "url": "https://example.com/news/20",
+      "text": "The fictional Lantern Theatre group has scheduled four free outdoor performances in neighbourhood parks. The short plays were written by local participants and will be followed by conversations with the cast."
+    }
+  ]
+}

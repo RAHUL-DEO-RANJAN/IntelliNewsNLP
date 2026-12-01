@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f3"><title>IntelliNews Local</title>
+  <style>
+    :root{--ink:#19231f;--muted:#68756e;--line:#dce5dc;--paper:#fff;--wash:#f4f6f3;--green:#245d46;--soft:#e8f0e6;--amber:#fff1d3;--shadow:0 12px 36px #213b2b0b}
+    *{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+    .top{height:66px;position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,54px);background:#ffffffeb;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:780;letter-spacing:-.04em}.mark{height:34px;width:34px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center}.local{font-size:12px;font-weight:700;color:#315c45;background:#f4faf1;border:1px solid #d3e3d1;padding:6px 11px;border-radius:20px}
+    .wrap{max-width:1480px;margin:auto;padding:30px clamp(15px,4vw,54px) 70px;display:grid;grid-template-columns:292px minmax(0,1fr);gap:28px}.side{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 105px);overflow:auto;padding-right:4px}.eyebrow,.side-title{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+    h1{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.055em;margin:7px 0 9px}.lead{color:var(--muted);max-width:700px;margin:0}.source-actions{display:flex;justify-content:space-between;align-items:center;margin:22px 0 9px}.quiet{background:none;border:0;padding:2px;color:var(--green);font-size:12px;font-weight:750}.source-filter{width:100%;border:1px solid var(--line);background:white;border-radius:9px;padding:8px 10px;margin-bottom:8px}.source-list{display:grid;gap:5px}.source{display:flex;gap:9px;align-items:flex-start;padding:7px 5px;color:#46544c;font-size:12px;border-radius:8px}.source:hover{background:#eaf0e8}.source input{accent-color:var(--green);margin-top:2px}.source small{display:block;color:#859088;font-size:10px}.tip{margin-top:16px;padding:13px;border-radius:12px;background:#e8efe5;color:#526057;font-size:11px}
+    .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}.hero .primary{flex:none}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 14px}.field,.select{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 11px;color:var(--ink)}.primary{background:var(--green);border:1px solid var(--green);color:white;border-radius:9px;padding:10px 15px;font-weight:750}.primary:disabled{opacity:.55;cursor:wait}.secondary{background:white;border:1px solid var(--line);color:var(--green);border-radius:9px;padding:9px 12px;font-weight:700}.status{font-size:12px;color:var(--muted);margin-left:auto}.notice{padding:11px 13px;border:1px solid #ead8ad;background:#fff9e9;color:#67552f;border-radius:10px;font-size:12px;margin:12px 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{min-width:0;background:white;border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:var(--shadow)}.meta{display:flex;justify-content:space-between;gap:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-size:10px;font-weight:800}.card h2{font-size:18px;line-height:1.35;letter-spacing:-.025em;margin:12px 0 8px}.card h2 a{color:var(--ink);text-decoration:none}.card h2 a:hover{color:var(--green);text-decoration:underline}.summary{font-size:13px;color:#58665e;margin:0;white-space:pre-wrap}.pill{display:inline-block;font-size:10px;border-radius:99px;padding:4px 8px;background:var(--soft);color:#365a43;margin:8px 4px 0 0}.pill.warn{background:var(--amber);color:#745923}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.read{font-size:12px;font-weight:750;color:var(--green);text-decoration:none}.empty{grid-column:1/-1;padding:40px 20px;text-align:center;border:1px dashed #cbd7cb;border-radius:14px;color:var(--muted);background:#ffffff8c}.source-status{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.source-status h3{font-size:12px;margin:0 0 8px}.source-status p{font-size:11px;color:var(--muted);margin:5px 0}
+    dialog{width:min(560px,calc(100vw - 28px));border:1px solid var(--line);border-radius:16px;padding:0;box-shadow:0 20px 80px #10201833}dialog::backdrop{background:#17221bbb}.modal{padding:22px}.modal h2{margin:0 0 5px;letter-spacing:-.03em}.modal p{color:var(--muted);font-size:12px;margin:0 0 17px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid label{font-size:11px;font-weight:700;color:#526057;display:grid;gap:5px}.formgrid .wide{grid-column:1/-1}.formgrid input,.formgrid select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+    @media(max-width:900px){.wrap{grid-template-columns:1fr;gap:20px}.side{position:static;max-height:none}.source-list{max-height:210px;overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr))}.tip{margin-top:10px}}
+    @media(max-width:620px){.top{height:58px}.wrap{padding-top:20px}.hero{display:block}.hero .primary{margin-top:15px}.grid{grid-template-columns:1fr}.status{width:100%;margin:2px 0 0}.row>.field:first-child{flex:1}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.source-list{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="brand"><span class="mark">I</span> IntelliNews Local</div><span class="local">●&nbsp; Local app</span></header>
+  <div class="wrap">
+    <aside class="side">
+      <div class="side-title">Publishers · country · category</div>
+      <div class="source-actions"><span id="source-count" class="side-title">Loading…</span><button id="all-toggle" class="quiet">Select all</button></div>
+      <input id="source-search" class="source-filter" type="search" placeholder="Find a publisher…" aria-label="Find a publisher">
+      <div id="source-list" class="source-list"></div>
+      <button id="add-open" class="secondary" style="width:100%;margin-top:10px">＋ Add publisher section</button>
+      <div class="tip">Add a publisher’s public news section URL to expand your source list. Access and extraction vary by site; adding a URL does not guarantee the site permits automated collection.</div>
+    </aside>
+    <main>
+      <div class="hero"><div><div class="eyebrow">Your local news briefing</div><h1>News, explained.</h1><p class="lead">Collect accessible articles from selected publisher pages, get concise summaries, and export a date-filtered Excel report.</p></div></div>
+      <div class="row">
+        <label class="side-title" for="target-date">Publication date</label><input id="target-date" class="field" type="date">
+        <label class="side-title" for="limit">Max stories per publisher</label><select id="limit" class="select"><option>3</option><option selected>5</option><option>10</option><option>20</option></select>
+        <button id="collect" class="primary">Collect &amp; summarize</button><button id="export" class="secondary" disabled>Export Excel</button>
+        <span id="status" class="status" aria-live="polite">Choose publishers and a date.</span>
+      </div>
+      <div class="notice">This app reads public publisher pages directly, checks robots.txt, and skips pages it cannot access. It does not bypass paywalls. Section pages usually show recent stories; older dates require a publisher archive page. Site terms may impose additional restrictions.</div>
+      <div id="results" class="grid"><div class="empty">Select publishers, choose a date, then start collection.</div></div>
+      <div id="source-status" class="source-status" hidden><h3>Publisher collection details</h3><div id="source-status-list"></div></div>
+    </main>
+  </div>
+  <dialog id="add-dialog"><form id="add-form" class="modal"><h2>Add a publisher</h2><p>Enter a public HTTPS section or archive page. The app will discover article links on that page and its own domain.</p><div class="formgrid">
+    <label>Publisher name<input name="name" required maxlength="100" placeholder="Publisher"></label>
+    <label>Country<input name="country" maxlength="80" placeholder="Country"></label>
+    <label>Region<input name="region" maxlength="80" placeholder="e.g. South Asia"></label>
+    <label>Category<input name="category" maxlength="50" placeholder="Politics, business…"></label>
+    <label class="wide">News section URL<input name="url" type="url" required placeholder="https://publisher.example/news"></label>
+  </div><div class="modal-foot"><button type="button" id="add-cancel" class="secondary">Cancel</button><button class="primary">Save publisher</button></div><div id="add-status" class="status"></div></form></dialog>
+  <script>
+    const sourceList = document.querySelector('#source-list');
+    const statusNode = document.querySelector('#status');
+    const resultsNode = document.querySelector('#results');
+    let publishers = [];
+    let currentJob = null;
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const localToday = new Date();
+    document.querySelector('#target-date').value = `${localToday.getFullYear()}-${String(localToday.getMonth()+1).padStart(2,'0')}-${String(localToday.getDate()).padStart(2,'0')}`;
+
+    async function loadSources() {
+      try {
+        const response = await fetch('/api/sources');
+        publishers = await response.json();
+        renderSources();
+      } catch { sourceList.innerHTML = '<span class="status">Could not load publisher list.</span>'; }
+    }
+    function renderSources() {
+      const query = document.querySelector('#source-search').value.toLowerCase();
+      const shown = publishers.filter(p => `${p.name} ${p.country} ${p.region} ${p.category}`.toLowerCase().includes(query));
+      sourceList.innerHTML = shown.map(p => `<label class="source"><input type="checkbox" value="${esc(p.id)}"><span>${esc(p.name)}<small>${esc(p.country)} · ${esc(p.category)}</small></span></label>`).join('');
+      document.querySelector('#source-count').textContent = `${publishers.length} sources`;
+    }
+    document.querySelector('#source-search').addEventListener('input', renderSources);
+    document.querySelector('#all-toggle').addEventListener('click', () => {
+      const boxes = [...sourceList.querySelectorAll('input')];
+      const select = boxes.some(box => !box.checked);
+      boxes.forEach(box => box.checked = select);
+      document.querySelector('#all-toggle').textContent = select ? 'Deselect all' : 'Select all';
+    });
+    sourceList.addEventListener('change', () => {
+      const boxes = [...sourceList.querySelectorAll('input')];
+      document.querySelector('#all-toggle').textContent = boxes.length && boxes.every(box => box.checked) ? 'Deselect all' : 'Select all';
+    });
+
+    function renderItems(items) {
+      if (!items?.length) {
+        resultsNode.innerHTML = '<div class="empty">No accessible stories were found for this date. Try a current date or a publisher archive section.</div>';
+        return;
+      }
+      resultsNode.innerHTML = items.map(item => {
+        const bias = item.bias ? `<span class="pill warn">Experimental bias signal: ${esc(item.bias.label)} · ${Math.round(item.bias.confidence * 100)}%</span>` : '<span class="pill warn">Bias model unavailable</span>';
+        const cues = (item.wording_cues || []).map(cue => `<span class="pill warn">${esc(cue)}</span>`).join('');
+        return `<article class="card"><div class="meta"><span>${esc(item.publisher)} · ${esc(item.country)}</span><span>${esc(item.date)}</span></div>
+          <h2><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h2>
+          <p class="summary">${esc(item.summary)}</p><div>${bias}${cues}</div>
+          <div class="foot"><span class="side-title">${esc(item.category)} · ${esc(item.region)}</span><a class="read" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Open original ↗</a></div></article>`;
+      }).join('');
+    }
+    async function pollJob(jobId) {
+      const response = await fetch(`/api/jobs/${encodeURIComponent(jobId)}`);
+      const job = await response.json();
+      if (!response.ok) throw new Error(job.detail || 'Unable to read collection status.');
+      statusNode.textContent = job.message;
+      if (job.state === 'complete') {
+        currentJob = jobId;
+        renderItems(job.items);
+        document.querySelector('#export').disabled = false;
+        const details = document.querySelector('#source-status');
+        details.hidden = false;
+        document.querySelector('#source-status-list').innerHTML = (job.sources || []).map(item => `<p><strong>${esc(item.publisher)}:</strong> ${esc(item.status)}</p>`).join('');
+        document.querySelector('#collect').disabled = false;
+        return;
+      }
+      if (job.state === 'error') throw new Error(job.message);
+      setTimeout(() => pollJob(jobId).catch(showJobError), 1800);
+    }
+    function showJobError(error) {
+      statusNode.textContent = error.message;
+      document.querySelector('#collect').disabled = false;
+    }
+    document.querySelector('#collect').addEventListener('click', async event => {
+      const button = event.currentTarget;
+      const selected = [...sourceList.querySelectorAll('input:checked')].map(box => box.value);
+      const targetDate = document.querySelector('#target-date').value;
+      if (!selected.length) { statusNode.textContent = 'Select one or more publishers.'; return; }
+      if (!targetDate) { statusNode.textContent = 'Choose a publication date.'; return; }
+      button.disabled = true;
+      document.querySelector('#export').disabled = true;
+      currentJob = null;
+      resultsNode.innerHTML = '<div class="empty">Collection is running. Publisher sites may respond at different speeds.</div>';
+      document.querySelector('#source-status').hidden = true;
+      statusNode.textContent = 'Starting collection…';
+      try {
+        const response = await fetch('/api/collect', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({source_ids:selected,target_date:targetDate,limit_per_publisher:Number(document.querySelector('#limit').value)})});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Could not start collection.');
+        pollJob(data.job_id).catch(showJobError);
+      } catch (error) { showJobError(error); }
+    });
+    document.querySelector('#export').addEventListener('click', () => { if (currentJob) window.location.href = `/api/export/${encodeURIComponent(currentJob)}`; });
+
+    const dialog = document.querySelector('#add-dialog');
+    document.querySelector('#add-open').addEventListener('click', () => dialog.showModal());
+    document.querySelector('#add-cancel').addEventListener('click', () => dialog.close());
+    document.querySelector('#add-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const values = Object.fromEntries(new FormData(form).entries());
+      const addStatus = document.querySelector('#add-status');
+      addStatus.textContent = 'Saving…';
+      try {
+        const response = await fetch('/api/sources', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.detail || 'Could not add publisher.');
+        dialog.close(); form.reset(); await loadSources();
+      } catch (error) { addStatus.textContent = error.message; }
+    });
+    loadSources();
+  </script>
+</body>
+</html>

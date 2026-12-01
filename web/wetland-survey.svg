@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Wetland survey illustration</title>
+  <desc id="desc">A fictional wetland with water, hills, reeds, and birds.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b8def1"/><stop offset="1" stop-color="#e8f5e8"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#64afaa"/><stop offset="1" stop-color="#276f78"/></linearGradient>
+  </defs>
+  <rect width="960" height="420" fill="url(#sky)"/>
+  <circle cx="790" cy="88" r="42" fill="#f4c66d"/>
+  <path d="M0 225 150 130l115 85 150-130 170 132 130-91 245 113v181H0Z" fill="#6e9c77"/>
+  <path d="M0 260q140-42 290 5t290 0 380-8v163H0Z" fill="url(#water)"/>
+  <path d="M0 315q150-30 300 5t330-3 330 0" fill="none" stroke="#b5ded0" stroke-width="8" opacity=".72"/>
+  <g fill="none" stroke="#315e42" stroke-width="9" stroke-linecap="round">
+    <path d="M92 330q0-75-18-125m18 125q12-84 42-130m-42 130q-18-50-54-75"/>
+    <path d="M857 335q-2-92 22-142m-22 142q-19-72-56-106m56 106q14-55 49-77"/>
+  </g>
+  <g fill="none" stroke="#243c4b" stroke-width="5" stroke-linecap="round">
+    <path d="m665 146 18-14 18 14m22-20 16-12 16 12m-120 30 12-9 12 9"/>
+  </g>
+  <text x="38" y="54" fill="#24433a" font-family="system-ui,sans-serif" font-size="24" font-weight="700">Bluewater Wetland · sample illustration</text>
+</svg>
