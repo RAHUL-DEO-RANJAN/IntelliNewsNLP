@@ -244,6 +244,31 @@ def speech_audio(text: str, output_path: str, voice: str = "en-IN-NeerjaNeural")
         raise RuntimeError("Speech synthesis did not complete.")
 
 
+def scorecard_metrics(text: str) -> dict[str, Any]:
+    """Compact per-article scores: tone, bias, readability, sentence rhythm."""
+    import textstat
+
+    from app import predict_bias
+
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+    words_per_sentence = [len(s.split()) for s in sentences] or [0]
+    try:
+        grade = round(float(textstat.flesch_kincaid_grade(text)), 1)
+    except Exception:
+        grade = None
+    tone = sentiment(text[:2500])
+    bias = predict_bias(text[:4000]) or {}
+    return {
+        "tone_label": tone["label"],
+        "tone_score": float(tone["score"]),
+        "bias_label": str(bias.get("label") or ""),
+        "bias_confidence": float(bias.get("confidence") or 0.0),
+        "grade": grade,
+        "avg_words": round(mean(words_per_sentence), 1),
+        "word_count": len(text.split()),
+    }
+
+
 def grammar_review(text: str) -> list[dict[str, str]]:
     import language_tool_python
 

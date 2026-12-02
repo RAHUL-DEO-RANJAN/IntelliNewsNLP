@@ -230,6 +230,248 @@
       "title": "Community theatre schedules free outdoor performances",
       "url": "https://example.com/news/20",
       "text": "The fictional Lantern Theatre group has scheduled four free outdoor performances in neighbourhood parks. The short plays were written by local participants and will be followed by conversations with the cast."
+    },
+    {
+      "id": 21,
+      "publisher": "Demo Radio Post",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Media",
+      "date": "2026-11-26",
+      "title": "Community radio station marks ten years with listener phone-in",
+      "url": "https://example.com/news/21",
+      "text": "The fictional Green Valley Community Radio station is marking its tenth anniversary with a day of listener phone-ins and studio visits. Volunteers will revisit stories from the station's first broadcast year and discuss plans for a new evening music programme."
+    },
+    {
+      "id": 22,
+      "publisher": "Demo Housing Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Housing",
+      "date": "2026-11-26",
+      "title": "Cooperative housing group opens waiting list for affordable flats",
+      "url": "https://example.com/news/22",
+      "text": "A cooperative housing group in fictional Meadowbrook has opened a waiting list for forty affordable flats scheduled for completion next year. Applicants must be residents of the district, and the group will hold public meetings to explain the selection process."
+    },
+    {
+      "id": 23,
+      "publisher": "Demo Weather Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Weather",
+      "date": "2026-11-28",
+      "title": "Meteorological office issues heavy-rain advisory for hill districts",
+      "url": "https://example.com/news/23",
+      "text": "The fictional regional meteorological office has issued a heavy-rain advisory for three hill districts through the weekend. Officials advise residents near streams to avoid travel after dark and say relief teams are on standby in the valley towns."
+    },
+    {
+      "id": 24,
+      "publisher": "Demo Wildlife Bureau",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Wildlife",
+      "date": "2026-11-28",
+      "title": "Forest department records highest mangrove seedling count in a decade",
+      "url": "https://example.com/news/24",
+      "text": "A forest department survey in the fictional Sundar coast has recorded the highest mangrove seedling count in ten years. Officials credit a community nursery programme and say they will expand planting along two additional creeks next season."
+    },
+    {
+      "id": 25,
+      "publisher": "Demo Finance Weekly",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Finance",
+      "date": "2026-11-28",
+      "title": "District credit union reports record small-loan repayments",
+      "url": "https://example.com/news/25",
+      "text": "The fictional Northgate District Credit Union says repayment rates on its small business loans have reached a record high this quarter. Staff attribute the result to weekly repayment reminders and a new financial literacy workshop for borrowers."
+    },
+    {
+      "id": 26,
+      "publisher": "Demo Health Bulletin",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Health",
+      "date": "2026-12-02",
+      "title": "District hospital opens a second weekend vaccination clinic",
+      "url": "https://example.com/news/26",
+      "text": "The fictional Riverview District Hospital has opened a second weekend vaccination clinic to reduce weekday queues. The clinic will offer walk-in appointments on Saturday afternoons and Sunday mornings, with evening slots added if demand stays high."
+    },
+    {
+      "id": 27,
+      "publisher": "Demo Technology Review",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Technology",
+      "date": "2026-12-02",
+      "title": "City updates open-data portal with bus punctuality figures",
+      "url": "https://example.com/news/27",
+      "text": "The fictional city of Aravalli City has added six months of bus punctuality data to its open-data portal. Researchers and app developers can download route-level figures, and the transport department says the release was requested by local universities."
+    },
+    {
+      "id": 28,
+      "publisher": "Demo Sports News",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Sports",
+      "date": "2026-12-02",
+      "title": "Local chess club hosts its annual open tournament",
+      "url": "https://example.com/news/28",
+      "text": "The fictional Riverside Chess Club is hosting its annual open tournament this weekend with sections for beginners and experienced players. Organisers expect more than two hundred participants and say all games will be played in the club's main hall."
+    },
+    {
+      "id": 29,
+      "publisher": "Demo Education Post",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Education",
+      "date": "2026-12-02",
+      "title": "Night school enrolment crosses five hundred for the first time",
+      "url": "https://example.com/news/29",
+      "text": "Enrollment at the fictional district night school programme has passed five hundred students for the first time. Courses run in the evenings and cover literacy, accounting and computer basics, and officials plan to add two more classrooms next term."
+    },
+    {
+      "id": 30,
+      "publisher": "Demo Climate Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Environment",
+      "date": "2026-12-02",
+      "title": "Riverside cleanup removes two tonnes of waste in a single day",
+      "url": "https://example.com/news/30",
+      "text": "Volunteers removed roughly two tonnes of waste from the fictional Bellford riverbank during a one-day cleanup. Organisers sorted recyclable material for a local workshop and say they will repeat the event after the monsoon season."
+    },
+    {
+      "id": 31,
+      "publisher": "Demo Business Journal",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Business",
+      "date": "2026-11-27",
+      "title": "Family-run bakery chain opens a seventh branch",
+      "url": "https://example.com/news/31",
+      "text": "The fictional Golden Crust bakery chain has opened its seventh branch in the Lake District, bringing its total staff to more than ninety. The owners say the new shop will offer evening hours and a small seating area for customers."
+    },
+    {
+      "id": 32,
+      "publisher": "Demo Health Bulletin",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Health",
+      "date": "2026-11-27",
+      "title": "Pharmacy chain adds free blood-pressure checks at weekend counters",
+      "url": "https://example.com/news/32",
+      "text": "A regional pharmacy chain in fictional Sundarpur has started offering free blood-pressure checks at its weekend counters. Nurses will staff the service for a three-month pilot, and readings will be recorded on paper forms kept at each store."
+    },
+    {
+      "id": 33,
+      "publisher": "Demo Education Post",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Education",
+      "date": "2026-11-28",
+      "title": "School introduces a morning reading hour for younger classes",
+      "url": "https://example.com/news/33",
+      "text": "A fictional primary school in Meadowtown has introduced a fifteen-minute morning reading hour for classes one to four. Teachers report that children settle faster afterwards, and the school plans to extend the routine to older students next term."
+    },
+    {
+      "id": 34,
+      "publisher": "Demo Markets Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Business",
+      "date": "2026-11-28",
+      "title": "Wholesale traders agree on shared cold-storage rates",
+      "url": "https://example.com/news/34",
+      "text": "A group of wholesale vegetable traders in fictional Northgate has agreed on shared cold-storage rates for the winter season. The arrangement is expected to cut storage costs for small vendors and will be reviewed after the harvest months."
+    },
+    {
+      "id": 35,
+      "publisher": "Demo Health Bulletin",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Health",
+      "date": "2026-11-29",
+      "title": "District launches a nutrition awareness week in schools",
+      "url": "https://example.com/news/35",
+      "text": "The fictional district health office has launched a nutrition awareness week across forty schools. Activities include healthy snack demonstrations and poster contests, and officials say the programme will return each year during the harvest season."
+    },
+    {
+      "id": 36,
+      "publisher": "Demo Climate Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Environment",
+      "date": "2026-11-29",
+      "title": "City plants five hundred saplings along the canal road",
+      "url": "https://example.com/news/36",
+      "text": "Volunteers planted five hundred saplings along the fictional canal road in a single morning. The district forest office will water the young trees for the first month and asks residents to report any damage to the support fences."
+    },
+    {
+      "id": 37,
+      "publisher": "Demo Business Journal",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Business",
+      "date": "2026-11-30",
+      "title": "Co-working space adds a weekend maker corner",
+      "url": "https://example.com/news/37",
+      "text": "A co-working space in fictional Aravalli City has added a weekend maker corner with 3D printers and hand tools. Members can book two-hour slots, and the space plans monthly open workshops for local school students."
+    },
+    {
+      "id": 38,
+      "publisher": "Demo Technology Review",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Technology",
+      "date": "2026-11-30",
+      "title": "Library network begins lending e-readers with local-language books",
+      "url": "https://example.com/news/38",
+      "text": "The fictional district library network has begun lending e-readers preloaded with local-language books. Readers can borrow devices for two weeks at any branch, and staff say demand for the devices has already exceeded initial expectations."
+    },
+    {
+      "id": 39,
+      "publisher": "Demo Health Bulletin",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Health",
+      "date": "2026-12-01",
+      "title": "Mobile health van adds evening stops in rural areas",
+      "url": "https://example.com/news/39",
+      "text": "The fictional district mobile health van has added evening stops in four rural areas after farmers asked for appointments outside working hours. The van will provide basic check-ups and refer patients to the district hospital when needed."
+    },
+    {
+      "id": 40,
+      "publisher": "Demo Climate Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Environment",
+      "date": "2026-12-01",
+      "title": "Wetland survey team publishes first quarterly bird count",
+      "url": "https://example.com/news/40",
+      "text": "The volunteer survey team at the fictional Bluewater Wetland has published its first quarterly bird count. Observers recorded thirty-two species, including two migratory visitors not seen in the area last year, and will repeat the count in March."
+    },
+    {
+      "id": 41,
+      "publisher": "Demo Markets Desk",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Business",
+      "date": "2026-12-02",
+      "title": "Night market pilot draws crowds to the old town square",
+      "url": "https://example.com/news/41",
+      "text": "A pilot night market in the fictional old town square drew record crowds on its first evening. Forty food and craft stalls stayed open until ten, and organisers say they will run the market twice a month if footfall holds steady."
+    },
+    {
+      "id": 42,
+      "publisher": "Demo Education Post",
+      "country": "India",
+      "region": "South Asia",
+      "category": "Education",
+      "date": "2026-12-02",
+      "title": "College debating society wins regional intercollegiate trophy",
+      "url": "https://example.com/news/42",
+      "text": "The fictional Westbridge Institute debating society has won the regional intercollegiate trophy for the second year in a row. The team defeated six colleges in the finals, and the institute plans to fund travel for next year's national competition."
     }
   ]
 }

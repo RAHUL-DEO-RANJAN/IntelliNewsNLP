@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import json
 import os
+import re
 import tempfile
 import threading
 import time
@@ -12,6 +13,12 @@ import zipfile
 from io import BytesIO
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 import requests
 import streamlit as st
 from openpyxl import Workbook
@@ -30,6 +37,7 @@ from news_features import (
     moderate_comment,
     named_entities,
     recommendations,
+    scorecard_metrics,
     sentiment,
     speech_audio,
     style_checks,
@@ -126,6 +134,31 @@ def make_offline_bundle(items: list[dict], summaries: dict[str, str]) -> bytes:
     return archive.getvalue()
 
 
+def insight_figure(metrics: dict):
+    """One slim scorecard: four simple bars a non-technical reader can scan."""
+    grade = metrics.get("grade")
+    rows = [
+        ("Emotional tone", f"{str(metrics['tone_label']).title()} · {metrics['tone_score']:.0%}", float(metrics["tone_score"]), "#6366f1"),
+        ("Bias signal", f"{metrics['bias_label'] or 'n/a'} · {metrics['bias_confidence']:.0%}", float(metrics["bias_confidence"]), "#f59e0b"),
+        ("Reading grade", f"{grade if grade is not None else 'n/a'} (lower = easier)", (float(grade) / 18.0) if grade is not None else 0.0, "#10b981"),
+        ("Sentence length", f"{metrics['avg_words']} words avg", min(float(metrics["avg_words"]) / 40.0, 1.0), "#ec4899"),
+    ]
+    fig, ax = plt.subplots(figsize=(6.4, 2.1))
+    positions = np.arange(len(rows))[::-1]
+    for position, (name, detail, value, color) in zip(positions, rows):
+        ax.barh(position, value, color=color, height=0.55, zorder=3)
+        ax.text(1.03, position, detail, va="center", fontsize=9, color="#374151")
+    ax.set_yticks(positions)
+    ax.set_yticklabels([row[0] for row in rows], fontsize=9)
+    ax.set_xlim(0, 1.42)
+    ax.set_xticks([])
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    ax.tick_params(length=0)
+    fig.tight_layout(pad=0.4)
+    return fig
+
+
 def generate_digest(items: list[dict], topics: list[str]) -> tuple[str, list[dict]]:
     matching = [item for item in items if not topics or item.get("category") in topics]
     lines = ["IntelliNews topic digest", ""]
@@ -183,6 +216,17 @@ with feed_tab:
                 rec = article_by_id.get(rid)
                 if rec:
                     st.write(f"[{rec['title']}]({rec.get('url', '')}) · {rec.get('category', '')}")
+    scorecards = st.session_state.setdefault("scorecards", {})
+    pending = [item for item in visible if str(item.get("id")) not in scorecards]
+    if pending:
+        with st.spinner(f"Scoring {len(pending)} stories…"):
+            for item in pending:
+                try:
+                    scorecards[str(item["id"])] = scorecard_metrics(
+                        f"{item.get('title', '')}. {item.get('text', '')}"
+                    )
+                except Exception:
+                    scorecards[str(item["id"])] = None
     for item in visible:
         iid = str(item.get("id"))
         with st.container(border=True):
@@ -208,6 +252,10 @@ with feed_tab:
             if summaries.get(iid):
                 st.markdown("**Summary**")
                 st.write(summaries[iid])
+            insight = scorecards.get(iid)
+            if insight:
+                st.pyplot(insight_figure(insight))
+                st.caption(f"{insight['word_count']} words · grade {insight['grade'] if insight['grade'] is not None else 'n/a'} · tone {insight['tone_label']} ({insight['tone_score']:.0%})")
             col_a, col_b = st.columns([1, 5])
             with col_a:
                 if st.button("Save", key=f"save_{iid}"):
@@ -396,6 +444,95 @@ with trends_tab:
         st.dataframe(trend_data["anomalies"], hide_index=True, use_container_width=True)
     else:
         st.caption("No volume anomaly detected in the available dates.")
+
+    if len(trend_data["dates"]) >= 2:
+        st.subheader("Daily volume vs baseline band")
+        try:
+            volumes = np.array(
+                [sum(int(v) for k, v in row.items() if k != "date") for row in trend_data["daily"]],
+                dtype=float,
+            )
+            baseline = volumes[:-1]
+            mean, std = float(baseline.mean()), max(float(baseline.std()), 0.5)
+            fig, ax = plt.subplots(figsize=(8, 3.5))
+            ax.fill_between(range(len(volumes)), mean - 2 * std, mean + 2 * std, color="#dbeafe", label="±2σ baseline")
+            ax.plot(range(len(volumes)), volumes, marker="o", color="#1d4ed8", label="stories")
+            ax.axhline(mean, color="#64748b", linestyle="--", linewidth=1, label="baseline mean")
+            ax.set_xticks(range(len(volumes)), trend_data["dates"], rotation=45, ha="right", fontsize=8)
+            ax.set_ylabel("stories")
+            ax.legend(fontsize=8)
+            fig.tight_layout()
+            st.pyplot(fig)
+            plt.close(fig)
+        except Exception as exc:
+            st.error(f"Baseline chart unavailable: {type(exc).__name__}.")
+
+        st.subheader("Date-by-category heatmap")
+        try:
+            frame = pd.DataFrame(trend_data["daily"]).set_index("date").fillna(0)
+            totals = frame.sum().sort_values(ascending=False)
+            top_categories = list(totals.head(8).index)
+            if len(totals) > len(top_categories):
+                frame["Other"] = frame.drop(columns=top_categories, errors="ignore").sum(axis=1)
+                frame = frame[top_categories + ["Other"]]
+            else:
+                frame = frame[top_categories]
+            fig, ax = plt.subplots(figsize=(max(6, frame.shape[1] * 0.9), max(3, frame.shape[0] * 0.6)))
+            image = ax.imshow(frame.values, cmap="YlGnBu", aspect="auto")
+            ax.set_xticks(range(len(frame.columns)), frame.columns, rotation=45, ha="right", fontsize=8)
+            ax.set_yticks(range(len(frame.index)), frame.index, fontsize=8)
+            peak = float(frame.values.max()) if frame.values.size else 1.0
+            for i in range(frame.shape[0]):
+                for j in range(frame.shape[1]):
+                    value = frame.values[i, j]
+                    if value:
+                        ax.text(j, i, int(value), ha="center", va="center", fontsize=7, color="white" if value > peak / 2 else "black")
+            ax.set_title("Article counts by date and category")
+            fig.colorbar(image, ax=ax)
+            fig.tight_layout()
+            st.pyplot(fig)
+            plt.close(fig)
+        except Exception as exc:
+            st.error(f"Heatmap unavailable: {type(exc).__name__}.")
+
+    st.subheader("Publisher coverage by category")
+    try:
+        counts: dict[tuple[str, str], int] = {}
+        for item in items:
+            key = (str(item.get("publisher", "")), str(item.get("category", "Other")))
+            counts[key] = counts.get(key, 0) + 1
+        pub_frame = pd.DataFrame(
+            [(pub, cat, n) for (pub, cat), n in counts.items()], columns=["publisher", "category", "count"]
+        ).pivot_table(index="publisher", columns="category", values="count", fill_value=0, aggfunc="sum")
+        pub_frame = pub_frame.loc[pub_frame.sum(axis=1) >= 2]
+        cat_totals = pub_frame.sum().sort_values(ascending=False)
+        top_categories = list(cat_totals.head(8).index)
+        if pub_frame.shape[1] > len(top_categories):
+            pub_frame["Other"] = pub_frame.drop(columns=top_categories, errors="ignore").sum(axis=1)
+            pub_frame = pub_frame[top_categories + ["Other"]]
+        else:
+            pub_frame = pub_frame[top_categories]
+        if pub_frame.empty or pub_frame.shape[0] < 2:
+            st.info("Not enough repeated publisher coverage to chart.")
+        else:
+            fig, ax = plt.subplots(figsize=(max(6, pub_frame.shape[1] * 0.9), max(3, pub_frame.shape[0] * 0.5)))
+            image = ax.imshow(pub_frame.values, cmap="Purples", aspect="auto")
+            ax.set_xticks(range(len(pub_frame.columns)), pub_frame.columns, rotation=45, ha="right", fontsize=8)
+            ax.set_yticks(range(len(pub_frame.index)), pub_frame.index, fontsize=8)
+            peak = float(pub_frame.values.max()) if pub_frame.values.size else 1.0
+            for i in range(pub_frame.shape[0]):
+                for j in range(pub_frame.shape[1]):
+                    value = pub_frame.values[i, j]
+                    if value:
+                        ax.text(j, i, int(value), ha="center", va="center", fontsize=7, color="white" if value > peak / 2 else "black")
+            ax.set_title("Articles by publisher and category")
+            fig.colorbar(image, ax=ax)
+            fig.tight_layout()
+            st.pyplot(fig)
+            plt.close(fig)
+    except Exception as exc:
+        st.error(f"Publisher heatmap unavailable: {type(exc).__name__}.")
+
     st.caption("Trend analysis uses this news dataset. Social-feed monitoring requires a configured social data source.")
 
 with alerts_tab:
