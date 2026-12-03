@@ -52,6 +52,22 @@ COMMENTS_PATH = ROOT / "comments.json"
 st.set_page_config(page_title="IntelliNews Local", page_icon="📰", layout="wide")
 
 
+st.markdown(
+    """<style>
+    .stApp, .stApp p, .stApp label, .stApp input, .stApp textarea,
+    .stApp button, .stApp [data-testid="stMarkdownContainer"] {
+        font-family: "Segoe UI", sans-serif;
+        font-size: 14px;
+    }
+    .stApp h1, [data-testid="stMarkdownContainer"] h1 { font-size: 22px !important; }
+    .stApp h2, [data-testid="stMarkdownContainer"] h2 { font-size: 18px !important; }
+    .stApp h3, [data-testid="stMarkdownContainer"] h3 { font-size: 16px !important; }
+    .stApp [data-testid="stCaptionContainer"] { font-size: 12px !important; }
+    </style>""",
+    unsafe_allow_html=True,
+)
+
+
 @st.cache_resource(show_spinner="Starting the local news API…")
 def start_news_api() -> bool:
     try:
@@ -138,18 +154,18 @@ def insight_figure(metrics: dict):
     """One slim scorecard: four simple bars a non-technical reader can scan."""
     grade = metrics.get("grade")
     rows = [
-        ("Emotional tone", f"{str(metrics['tone_label']).title()} · {metrics['tone_score']:.0%}", float(metrics["tone_score"]), "#6366f1"),
-        ("Bias signal", f"{metrics['bias_label'] or 'n/a'} · {metrics['bias_confidence']:.0%}", float(metrics["bias_confidence"]), "#f59e0b"),
+        ("Word tone", f"{metrics['tone_label']} · +{metrics['positive_words']} / −{metrics['negative_words']}", float(metrics["tone_balance"]), "#6366f1"),
+        ("Loaded words", f"{metrics['loaded_words']} · {metrics['loaded_rate']:.1%}", min(float(metrics["loaded_rate"]) * 20, 1.0), "#f59e0b"),
         ("Reading grade", f"{grade if grade is not None else 'n/a'} (lower = easier)", (float(grade) / 18.0) if grade is not None else 0.0, "#10b981"),
         ("Sentence length", f"{metrics['avg_words']} words avg", min(float(metrics["avg_words"]) / 40.0, 1.0), "#ec4899"),
     ]
-    fig, ax = plt.subplots(figsize=(6.4, 2.1))
+    fig, ax = plt.subplots(figsize=(3.0, 0.85), dpi=100)
     positions = np.arange(len(rows))[::-1]
     for position, (name, detail, value, color) in zip(positions, rows):
         ax.barh(position, value, color=color, height=0.55, zorder=3)
-        ax.text(1.03, position, detail, va="center", fontsize=9, color="#374151")
+        ax.text(1.03, position, detail, va="center", fontsize=6, color="#374151")
     ax.set_yticks(positions)
-    ax.set_yticklabels([row[0] for row in rows], fontsize=9)
+    ax.set_yticklabels([row[0] for row in rows], fontsize=6)
     ax.set_xlim(0, 1.42)
     ax.set_xticks([])
     for spine in ax.spines.values():
@@ -216,17 +232,11 @@ with feed_tab:
                 rec = article_by_id.get(rid)
                 if rec:
                     st.write(f"[{rec['title']}]({rec.get('url', '')}) · {rec.get('category', '')}")
-    scorecards = st.session_state.setdefault("scorecards", {})
-    pending = [item for item in visible if str(item.get("id")) not in scorecards]
-    if pending:
-        with st.spinner(f"Scoring {len(pending)} stories…"):
-            for item in pending:
-                try:
-                    scorecards[str(item["id"])] = scorecard_metrics(
-                        f"{item.get('title', '')}. {item.get('text', '')}"
-                    )
-                except Exception:
-                    scorecards[str(item["id"])] = None
+    scorecards = st.session_state.setdefault("scorecards_v2", {})
+    for item in visible:
+        iid = str(item.get("id"))
+        if not scorecards.get(iid):
+            scorecards[iid] = scorecard_metrics(f"{item.get('title', '')}. {item.get('text', '')}")
     for item in visible:
         iid = str(item.get("id"))
         with st.container(border=True):
@@ -254,8 +264,10 @@ with feed_tab:
                 st.write(summaries[iid])
             insight = scorecards.get(iid)
             if insight:
-                st.pyplot(insight_figure(insight))
-                st.caption(f"{insight['word_count']} words · grade {insight['grade'] if insight['grade'] is not None else 'n/a'} · tone {insight['tone_label']} ({insight['tone_score']:.0%})")
+                figure = insight_figure(insight)
+                st.pyplot(figure, use_container_width=False)
+                plt.close(figure)
+                st.caption(f"{insight['word_count']} words · grade {insight['grade'] if insight['grade'] is not None else 'n/a'} · quick word-list indicators")
             col_a, col_b = st.columns([1, 5])
             with col_a:
                 if st.button("Save", key=f"save_{iid}"):
@@ -397,17 +409,17 @@ with audio_tab:
     audio_id = st.selectbox("Article to read or transcribe", article_ids, format_func=lambda value: article_by_id[value].get("title", value), key="audio_article")
     audio_item = article_by_id[audio_id]
     audio_text = f"{audio_item.get('title', '')}. {summaries.get(audio_id) or audio_item.get('text', '')}"
-    st.write("Text-to-speech uses Azure Speech. Set its key and region in environment variables to enable audio generation.")
+    st.write("Narration uses an installed system voice and works offline. No cloud credentials are required.")
     if st.button("Create audio narration"):
         try:
             with tempfile.TemporaryDirectory() as temp_dir:
-                audio_path = str(Path(temp_dir) / "article.mp3")
+                audio_path = str(Path(temp_dir) / "article.wav")
                 speech_audio(audio_text, audio_path)
                 audio_bytes = Path(audio_path).read_bytes()
-            st.audio(audio_bytes, format="audio/mp3")
-            st.download_button("Download narration", audio_bytes, file_name=f"article-{audio_id}.mp3", mime="audio/mpeg")
+            st.audio(audio_bytes, format="audio/wav")
+            st.download_button("Download narration", audio_bytes, file_name=f"article-{audio_id}.wav", mime="audio/wav")
         except Exception as exc:
-            st.error(f"Text-to-speech unavailable: {exc}")
+            st.error(f"Offline text-to-speech unavailable: {exc}")
 
     st.write("Upload an interview, podcast, or video file for local transcription.")
     upload = st.file_uploader("Audio/video file", type=["mp3", "wav", "m4a", "mp4", "webm", "mpeg", "mpga"])

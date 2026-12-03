@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import re
+import os
 from collections import Counter, defaultdict
 from functools import lru_cache
+from pathlib import Path
 from statistics import mean, pstdev
 from typing import Any
 from urllib.parse import quote_plus
@@ -13,12 +15,19 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer, ENGLISH_STOP_WORDS
 from sklearn.metrics.pairwise import cosine_similarity
 
+# NLP pipelines in this app use PyTorch. Avoid loading an optional TensorFlow
+# backend, which can conflict with protobuf versions required by other packages.
+os.environ.setdefault("USE_TF", "0")
+
 
 @lru_cache(maxsize=12)
 def _transformer_pipeline(task: str, model: str):
+    from huggingface_hub import try_to_load_from_cache
     from transformers import pipeline
 
-    return pipeline(task, model=model)
+    cached_config = try_to_load_from_cache(model, "config.json")
+    model_path = str(Path(cached_config).parent) if isinstance(cached_config, str) else model
+    return pipeline(task, model=model_path)
 
 
 def sentiment(text: str, target: str = "") -> dict[str, Any]:
@@ -228,44 +237,78 @@ def transcribe_audio(path: str) -> str:
 
 
 def speech_audio(text: str, output_path: str, voice: str = "en-IN-NeerjaNeural") -> None:
-    import os
+    """Create a WAV narration with the operating system's installed voice."""
+    try:
+        import pyttsx3
+    except ImportError as exc:
+        raise RuntimeError("Install pyttsx3 to enable offline narration.") from exc
 
-    import azure.cognitiveservices.speech as speechsdk
+    engine = pyttsx3.init()
+    try:
+        voices = engine.getProperty("voices") or []
+        preferred = "".join(voice.split("-")[:2]).casefold()
 
-    key = os.getenv("AZURE_SPEECH_KEY")
-    region = os.getenv("AZURE_SPEECH_REGION")
-    if not key or not region:
-        raise RuntimeError("Set AZURE_SPEECH_KEY and AZURE_SPEECH_REGION to enable Azure speech.")
-    config = speechsdk.SpeechConfig(subscription=key, region=region)
-    config.speech_synthesis_voice_name = voice
-    audio = speechsdk.audio.AudioOutputConfig(filename=output_path)
-    result = speechsdk.SpeechSynthesizer(speech_config=config, audio_config=audio).speak_text_async(text[:10000]).get()
-    if result.reason != speechsdk.ResultReason.SynthesizingAudioCompleted:
-        raise RuntimeError("Speech synthesis did not complete.")
+        def voice_description(candidate) -> str:
+            parts = [str(getattr(candidate, "id", "")), str(getattr(candidate, "name", ""))]
+            parts.extend(
+                language.decode("utf-8", errors="ignore") if isinstance(language, bytes) else str(language)
+                for language in (getattr(candidate, "languages", []) or [])
+            )
+            return " ".join(parts).casefold().replace("_", "").replace("-", "")
+
+        selected = next((candidate for candidate in voices if preferred and preferred in voice_description(candidate)), None)
+        if selected is not None:
+            engine.setProperty("voice", selected.id)
+        engine.setProperty("rate", 175)
+        engine.save_to_file(text[:10000], output_path)
+        engine.runAndWait()
+    finally:
+        engine.stop()
 
 
 def scorecard_metrics(text: str) -> dict[str, Any]:
-    """Compact per-article scores: tone, bias, readability, sentence rhythm."""
+    """Fast, model-free text signals for the article scorecard."""
     import textstat
-
-    from app import predict_bias
 
     sentences = [s for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
     words_per_sentence = [len(s.split()) for s in sentences] or [0]
+    words = re.findall(r"\b[a-z']+\b", text.casefold())
+    positive_terms = {
+        "benefit", "benefits", "better", "breakthrough", "good", "improve",
+        "improved", "improvement", "progress", "success", "successful", "support", "win",
+    }
+    negative_terms = {
+        "bad", "crisis", "damage", "danger", "decline", "failed", "failure", "harm",
+        "loss", "problem", "risk", "threat", "worse", "worst",
+    }
+    loaded_terms = {
+        "amazing", "catastrophic", "corrupt", "disastrous", "evil", "horrific", "outrageous",
+        "reckless", "shocking", "unprecedented", "wonderful", "worst",
+    }
+    positive_count = sum(word in positive_terms for word in words)
+    negative_count = sum(word in negative_terms for word in words)
+    loaded_count = sum(word in loaded_terms for word in words)
+    tone_label = (
+        "Positive" if positive_count > negative_count else
+        "Negative" if negative_count > positive_count else
+        "Neutral"
+    )
+    tone_balance = abs(positive_count - negative_count) / max(positive_count + negative_count, 1)
+    loaded_rate = loaded_count / max(len(words), 1)
     try:
         grade = round(float(textstat.flesch_kincaid_grade(text)), 1)
     except Exception:
         grade = None
-    tone = sentiment(text[:2500])
-    bias = predict_bias(text[:4000]) or {}
     return {
-        "tone_label": tone["label"],
-        "tone_score": float(tone["score"]),
-        "bias_label": str(bias.get("label") or ""),
-        "bias_confidence": float(bias.get("confidence") or 0.0),
+        "tone_label": tone_label,
+        "tone_balance": tone_balance,
+        "positive_words": positive_count,
+        "negative_words": negative_count,
+        "loaded_words": loaded_count,
+        "loaded_rate": loaded_rate,
         "grade": grade,
         "avg_words": round(mean(words_per_sentence), 1),
-        "word_count": len(text.split()),
+        "word_count": len(words),
     }
 
 

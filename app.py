@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -12,6 +13,10 @@ from pathlib import Path
 from threading import Lock
 from typing import Any
 from urllib.parse import urlparse
+
+# This app runs transformer models through PyTorch; prevent Transformers from
+# probing an unrelated TensorFlow install with an incompatible protobuf runtime.
+os.environ.setdefault("USE_TF", "0")
 
 import joblib
 import textstat
@@ -108,7 +113,6 @@ def summarize_locally(text: str) -> str:
     global _summary_pipeline
     with _summary_lock:
         if _summary_pipeline is None:
-            import os
             os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
             from transformers import pipeline
 

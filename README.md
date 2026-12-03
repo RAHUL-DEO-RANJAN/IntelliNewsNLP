@@ -25,23 +25,18 @@ Streamlit starts the local API automatically. It displays the local address, usu
 - Toxicity and duplicate-comment moderation, plus near-duplicate story comparison inside this collection.
 - Trend and article-volume anomaly charts using the dates in the dataset. Social-feed and live news-wire ingestion are not connected in this static-data demo.
 - Personalized recommendations based on selected topics and saved stories.
-- Local Whisper transcription for uploaded audio/video, and Azure Speech audio narration.
+- Local Whisper transcription for uploaded audio/video, and offline narration using the computer's installed voice.
 - Email and WhatsApp digest buttons, browser notification test, offline ZIP, Excel export, original-story sharing, and rendering of optional image/video/chart/live-update fields in `news.json`.
 
 ## Optional setup
 
-Transcription uses faster-whisper and downloads its model on first use. TTS requires an Azure Speech resource. In PowerShell, set its key and region before launching Streamlit:
-
-```powershell
-$env:AZURE_SPEECH_KEY = "your-key"
-$env:AZURE_SPEECH_REGION = "your-region"
-```
+Transcription uses faster-whisper and downloads its model on first use. Narration uses `pyttsx3` and an installed system voice, so it needs no API key or model download. Windows includes built-in voices; Linux deployments need an eSpeak voice engine.
 
 Email alerts need SMTP settings: `SMTP_HOST`, `SMTP_PORT` (default 587), `SMTP_USER`, `SMTP_PASSWORD`, and `SMTP_FROM`. WhatsApp alerts use Meta's WhatsApp Business Platform and need `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, and `WHATSAPP_API_VERSION`; configure a recipient in the Alerts tab. [Meta WhatsApp Cloud API](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview)
 
 The browser notification button works while the app page is open; it is not background Web Push. Production Web Push needs an HTTPS deployment, service worker, and subscription storage. Email and WhatsApp delivery require provider accounts and valid recipient consent.
 
-Azure Speech uses Microsoft's Speech SDK to synthesize an audio file. [Azure Speech text-to-speech quickstart](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-text-to-speech) Faster-whisper runs transcription locally after its model is downloaded. [faster-whisper project](https://github.com/SYSTRAN/faster-whisper)
+Faster-whisper runs transcription locally after its model is downloaded. [faster-whisper project](https://github.com/SYSTRAN/faster-whisper)
 
 ## Data and limitations
 
