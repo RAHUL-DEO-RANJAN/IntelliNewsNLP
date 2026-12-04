@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import re
 import os
 from collections import Counter, defaultdict
@@ -237,33 +238,17 @@ def transcribe_audio(path: str) -> str:
 
 
 def speech_audio(text: str, output_path: str, voice: str = "en-IN-NeerjaNeural") -> None:
-    """Create a WAV narration with the operating system's installed voice."""
+    """Create an MP3 narration using Microsoft Edge's neural voices."""
     try:
-        import pyttsx3
+        import edge_tts
     except ImportError as exc:
-        raise RuntimeError("Install pyttsx3 to enable offline narration.") from exc
+        raise RuntimeError("Install edge-tts to enable narration.") from exc
 
-    engine = pyttsx3.init()
-    try:
-        voices = engine.getProperty("voices") or []
-        preferred = "".join(voice.split("-")[:2]).casefold()
+    async def _synthesize() -> None:
+        communicate = edge_tts.Communicate(text[:10000], voice)
+        await communicate.save(output_path)
 
-        def voice_description(candidate) -> str:
-            parts = [str(getattr(candidate, "id", "")), str(getattr(candidate, "name", ""))]
-            parts.extend(
-                language.decode("utf-8", errors="ignore") if isinstance(language, bytes) else str(language)
-                for language in (getattr(candidate, "languages", []) or [])
-            )
-            return " ".join(parts).casefold().replace("_", "").replace("-", "")
-
-        selected = next((candidate for candidate in voices if preferred and preferred in voice_description(candidate)), None)
-        if selected is not None:
-            engine.setProperty("voice", selected.id)
-        engine.setProperty("rate", 175)
-        engine.save_to_file(text[:10000], output_path)
-        engine.runAndWait()
-    finally:
-        engine.stop()
+    asyncio.run(_synthesize())
 
 
 def scorecard_metrics(text: str) -> dict[str, Any]:

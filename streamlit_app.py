@@ -409,17 +409,17 @@ with audio_tab:
     audio_id = st.selectbox("Article to read or transcribe", article_ids, format_func=lambda value: article_by_id[value].get("title", value), key="audio_article")
     audio_item = article_by_id[audio_id]
     audio_text = f"{audio_item.get('title', '')}. {summaries.get(audio_id) or audio_item.get('text', '')}"
-    st.write("Narration uses an installed system voice and works offline. No cloud credentials are required.")
+    st.write("Narration uses a neural text-to-speech voice. An internet connection is required.")
     if st.button("Create audio narration"):
         try:
             with tempfile.TemporaryDirectory() as temp_dir:
-                audio_path = str(Path(temp_dir) / "article.wav")
+                audio_path = str(Path(temp_dir) / "article.mp3")
                 speech_audio(audio_text, audio_path)
                 audio_bytes = Path(audio_path).read_bytes()
-            st.audio(audio_bytes, format="audio/wav")
-            st.download_button("Download narration", audio_bytes, file_name=f"article-{audio_id}.wav", mime="audio/wav")
+            st.audio(audio_bytes, format="audio/mp3")
+            st.download_button("Download narration", audio_bytes, file_name=f"article-{audio_id}.mp3", mime="audio/mpeg")
         except Exception as exc:
-            st.error(f"Offline text-to-speech unavailable: {exc}")
+            st.error(f"Text-to-speech unavailable: {exc}")
 
     st.write("Upload an interview, podcast, or video file for local transcription.")
     upload = st.file_uploader("Audio/video file", type=["mp3", "wav", "m4a", "mp4", "webm", "mpeg", "mpga"])

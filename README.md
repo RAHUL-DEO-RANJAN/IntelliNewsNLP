@@ -25,12 +25,12 @@ Streamlit starts the local API automatically. It displays the local address, usu
 - Toxicity and duplicate-comment moderation, plus near-duplicate story comparison inside this collection.
 - Trend and article-volume anomaly charts using the dates in the dataset. Social-feed and live news-wire ingestion are not connected in this static-data demo.
 - Personalized recommendations based on selected topics and saved stories.
-- Local Whisper transcription for uploaded audio/video, and offline narration using the computer's installed voice.
+- Local Whisper transcription for uploaded audio/video, and MP3 narration using Microsoft Edge neural voices via `edge-tts`.
 - Email and WhatsApp digest buttons, browser notification test, offline ZIP, Excel export, original-story sharing, and rendering of optional image/video/chart/live-update fields in `news.json`.
 
 ## Optional setup
 
-Transcription uses faster-whisper and downloads its model on first use. Narration uses `pyttsx3` and an installed system voice, so it needs no API key or model download. Windows includes built-in voices; Linux deployments need an eSpeak voice engine.
+Transcription uses faster-whisper and downloads its model on first use. Narration uses `edge-tts` (Microsoft Edge neural voices), so it needs no API key but requires an internet connection.
 
 Email alerts need SMTP settings: `SMTP_HOST`, `SMTP_PORT` (default 587), `SMTP_USER`, `SMTP_PASSWORD`, and `SMTP_FROM`. WhatsApp alerts use Meta's WhatsApp Business Platform and need `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, and `WHATSAPP_API_VERSION`; configure a recipient in the Alerts tab. [Meta WhatsApp Cloud API](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview)
 
